@@ -1,5 +1,8 @@
 #!/bin/zsh
 
+export LANG="en_US.UTF-8"
+export LC_COLLATE=C
+
 alias cd.='cd ~/dotfiles'
 alias ls='ls -Fav --color=auto'
 alias tmux='tmux -2u'
