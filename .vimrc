@@ -1,7 +1,7 @@
 set autoread
 set background=dark
 set backspace=indent,eol,start
-set clipboard=unnamedplus
+set clipboard=autoselect,unnamed,unnamedplus
 set colorcolumn=72,80
 set confirm
 set cursorline
