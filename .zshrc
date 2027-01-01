@@ -14,7 +14,6 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 autoload -Uz compinit
 compinit
 
-alias cd.='cd ~/dotfiles'
 alias ls='ls -Fav --color=auto'
 alias tmux='tmux -2u'
 
@@ -22,6 +21,8 @@ cd()
 {
   builtin cd "$@" && ls
 }
+
+. "$HOME/dotfiles/script/mark.sh"
 
 prompt()
 {
