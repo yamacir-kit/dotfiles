@@ -36,33 +36,6 @@ eval "$(dircolors ~/.dircolors)"
 
 dotfiles="$HOME/dotfiles"
 
-alias cda='cd $(cat /var/tmp/mark/a)'
-alias cdb='cd $(cat /var/tmp/mark/b)'
-alias cdc='cd $(cat /var/tmp/mark/c)'
-alias cdd='cd $(cat /var/tmp/mark/d)'
-alias cde='cd $(cat /var/tmp/mark/e)'
-alias cdf='cd $(cat /var/tmp/mark/f)'
-alias cdg='cd $(cat /var/tmp/mark/g)'
-alias cdh='cd $(cat /var/tmp/mark/h)'
-alias cdi='cd $(cat /var/tmp/mark/i)'
-alias cdj='cd $(cat /var/tmp/mark/j)'
-alias cdk='cd $(cat /var/tmp/mark/k)'
-alias cdl='cd $(cat /var/tmp/mark/l)'
-alias cdm='cd $(cat /var/tmp/mark/m)'
-alias cdn='cd $(cat /var/tmp/mark/n)'
-alias cdo='cd $(cat /var/tmp/mark/o)'
-alias cdp='cd $(cat /var/tmp/mark/p)'
-alias cdq='cd $(cat /var/tmp/mark/q)'
-alias cdr='cd $(cat /var/tmp/mark/r)'
-alias cds='cd $(cat /var/tmp/mark/s)'
-alias cdt='cd $(cat /var/tmp/mark/t)'
-alias cdu='cd $(cat /var/tmp/mark/u)'
-alias cdv='cd $(cat /var/tmp/mark/v)'
-alias cdw='cd $(cat /var/tmp/mark/w)'
-alias cdx='cd $(cat /var/tmp/mark/x)'
-alias cdy='cd $(cat /var/tmp/mark/y)'
-alias cdz='cd $(cat /var/tmp/mark/z)'
-
 alias grep='grep --color=always --exclude-dir=.git'
 alias ls='ls -avF --color=auto'
 alias ps='ps acux --sort=rss'
@@ -72,6 +45,8 @@ cd()
 {
   builtin cd "$@" && ls -Fav --color=auto
 }
+
+. "$dotfiles/script/mark.sh"
 
 watch_grep()
 {
@@ -101,26 +76,6 @@ update()
         sudo -H pip3 list -o --format=freeze | grep -v '^\-e' | cut -d'=' -f1 | xargs -n1 sudo -H pip3 install -U
         break;;
     esac
-  done
-}
-
-mark()
-{
-  for each in "$@"
-  do
-    if test ${#each} -eq 1
-    then
-      mkdir -p /var/tmp/mark || exit 1
-      echo "marked $(pwd | tee /var/tmp/mark/$each) as '$each'";
-    else
-      case "$each" in
-        "-l" | "--list" )
-          for each in /var/tmp/mark/*
-          do
-            echo -e "$(basename $each)\t$(cat $each)"
-          done
-      esac
-    fi
   done
 }
 

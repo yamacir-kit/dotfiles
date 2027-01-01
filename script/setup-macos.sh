@@ -20,4 +20,4 @@ vi -c PluginInstall -c qa
 
 cd ~/.vim/bundle/YouCompleteMe
 
-python3 ./install.py --clangd-completer
+python3 ./install.py --clangd-completer --no-regex

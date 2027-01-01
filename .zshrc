@@ -1,15 +1,28 @@
 #!/bin/zsh
 
-alias cd.='cd ~/dotfiles'
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+setopt INTERACTIVE_COMMENTS
+setopt MENU_COMPLETE
+setopt NO_CASE_GLOB
+
+export LANG="en_US.UTF-8"
+export LC_COLLATE=C
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+autoload -Uz compinit
+compinit
+
 alias ls='ls -Fav --color=auto'
 alias tmux='tmux -2u'
 
-eval $(/opt/homebrew/bin/brew shellenv)
-
 cd()
 {
-  builtin cd "$@" && ls -Fav --color=auto
+  builtin cd "$@" && ls
 }
+
+. "$HOME/dotfiles/script/mark.sh"
 
 prompt()
 {

@@ -1,7 +1,7 @@
 set autoread
 set background=dark
 set backspace=indent,eol,start
-set clipboard=unnamedplus
+set clipboard=autoselect,unnamed,unnamedplus
 set colorcolumn=72,80
 set confirm
 set cursorline
@@ -13,6 +13,7 @@ set foldignore=""
 set foldmethod=indent
 set incsearch
 set laststatus=0
+set lazyredraw
 set list
 set listchars=tab:>\ ,trail:_
 set matchtime=1
@@ -21,6 +22,7 @@ set nocompatible " Required by Vundle.vim
 set nojoinspaces
 set noswapfile
 set nowrap
+set ruler
 set runtimepath+=~/.vim/bundle/Vundle.vim
 set scrolloff=128
 set shiftwidth=2
