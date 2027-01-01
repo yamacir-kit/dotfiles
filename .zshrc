@@ -1,17 +1,26 @@
 #!/bin/zsh
 
+setopt BASH_AUTO_LIST
+setopt HIST_IGNORE_DUPS
+setopt HIST_IGNORE_SPACE
+setopt INTERACTIVE_COMMENTS
+setopt NO_CASE_GLOB
+
 export LANG="en_US.UTF-8"
 export LC_COLLATE=C
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+autoload -Uz compinit
+compinit
 
 alias cd.='cd ~/dotfiles'
 alias ls='ls -Fav --color=auto'
 alias tmux='tmux -2u'
 
-eval $(/opt/homebrew/bin/brew shellenv)
-
 cd()
 {
-  builtin cd "$@" && ls -Fav --color=auto
+  builtin cd "$@" && ls
 }
 
 prompt()
