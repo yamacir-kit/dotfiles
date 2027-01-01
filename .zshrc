@@ -1,9 +1,9 @@
 #!/bin/zsh
 
-setopt BASH_AUTO_LIST
 setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt INTERACTIVE_COMMENTS
+setopt MENU_COMPLETE
 setopt NO_CASE_GLOB
 
 export LANG="en_US.UTF-8"
